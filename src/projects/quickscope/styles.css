@@ -1,0 +1,21 @@
+@layer components {
+  .quickscope-video { position:relative; width:100%; max-width:1100px; margin-inline:auto; border:1px solid var(--line); background:#f5f5ee; }
+  .quickscope-video--primary { max-width:1360px; }
+  .quickscope-video video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#f5f5ee; }
+  .quickscope-video-controls { display:flex; align-items:center; justify-content:flex-end; gap:7px; min-height:52px; padding:7px; border-top:1px solid var(--line); }
+  .quickscope-video-controls button,.quickscope-video-error button { min-height:38px; padding:7px 11px; border:1px solid var(--line); background:transparent; color:var(--ink); font:inherit; font-size:9px; cursor:pointer; }
+  .quickscope-video-controls button:hover,.quickscope-video-error button:hover { background:#e6e8dc; }
+  .quickscope-video-controls button:focus-visible,.quickscope-video-controls input:focus-visible,.quickscope-video-error button:focus-visible { outline:2px solid var(--olive); outline-offset:2px; }
+  .quickscope-video-timeline { flex:1; display:flex; align-items:center; gap:12px; padding-inline:10px; min-width:0; }
+  .quickscope-video-timeline input { flex:1; min-width:0; accent-color:var(--olive); cursor:pointer; }
+  .quickscope-video-timeline span:last-child { white-space:nowrap; font-size:9px; }
+  .quickscope-video-error { position:absolute; left:12px; bottom:64px; display:flex; align-items:center; gap:10px; padding:10px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:9px; }
+}
+
+@layer responsive {
+  @media(max-width:700px) {
+    .quickscope-video-controls { flex-wrap:wrap; justify-content:space-between; }
+    .quickscope-video-controls button { min-height:44px; }
+    .quickscope-video-timeline { order:-1; flex-basis:100%; padding:7px 3px; }
+  }
+}

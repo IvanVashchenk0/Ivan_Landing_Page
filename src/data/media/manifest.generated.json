@@ -167,6 +167,13 @@
     "sha256": "70a94bc33da656976e08ca0f26a97b9f678ef745d37e7e409e99f0bd421d0aeb",
     "cacheControl": "public, max-age=31536000, immutable, no-transform"
   },
+  "quickscope.video": {
+    "remotePath": "projects/quickscope/quickscope.78a14972b27f4b1c8a745edf115a24e0671754c483deee352383580d54d9559b.mp4",
+    "mime": "video/mp4",
+    "size": 12524794,
+    "sha256": "78a14972b27f4b1c8a745edf115a24e0671754c483deee352383580d54d9559b",
+    "cacheControl": "public, max-age=31536000, immutable, no-transform"
+  },
   "thermal-home.original": {
     "remotePath": "projects/thermal-home-modeling/thermal-home-pipeline.65bb545db700ace1fc8c327c3d71fa136548b1341daaee04d81fec756fb95479.mov",
     "mime": "video/quicktime",
