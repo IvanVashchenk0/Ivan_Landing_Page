@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 const website = 'https://pentimentolandingpage.vercel.app/'
 const youtube = 'https://youtu.be/FA3qZ2IVGwc'
 
-test('Pentimento project replaces generic copy with two authentic media previews', async ({ page }) => {
+test('Pentimento project replaces generic copy with three authentic media previews', async ({ page }) => {
   const youtubeRequests: string[] = []
   page.on('request', request => { if (request.url().includes('youtube')) youtubeRequests.push(request.url()) })
   await page.goto('/projects/pentimento')
@@ -12,6 +12,11 @@ test('Pentimento project replaces generic copy with two authentic media previews
   await expect(page.getByText('Further material', { exact: true })).toHaveCount(0)
   await expect(page.locator('.pentimento-experience')).toBeVisible()
 
+  await expect(page.locator('.pentimento-project-material header .mono')).toHaveText(['01 / LIVE PRODUCT', '02 / PROJECT WEBSITE', '03 / PROJECT PITCH'])
+  const product = page.getByRole('link', { name: 'Open Pentimento live product' })
+  await expect(product).toHaveAttribute('href', 'https://www.pentimentoapp.com/')
+  await expect(product).toHaveAttribute('target', '_blank')
+  await expect(product.locator('img')).toHaveAttribute('src', /live-product\.webp$/)
   const websitePreview = page.getByRole('link', { name: 'Visit Pentimento project website' })
   await expect(websitePreview).toHaveAttribute('href', website)
   await expect(websitePreview).toHaveAttribute('target', '_blank')

@@ -1,7 +1,7 @@
 import type { ProjectDefinition } from '../../types/project'
 
 export default {
-    id: 'monte-carlo', title: '10,000 FUTURES', category: 'ai', featured: true, order: 6,
+    id: 'monte-carlo', title: '10,000 FUTURES', category: 'ai', featured: false, order: 6,
     previewType: 'component', preview: { load: () => import('./index') }, projectPage: { loadContent: () => import('./ProjectContent') }, featuredOrder: 3,
     experience: 'monte-carlo', eyebrow: 'Mechanical engineering / Computational methods',
     description: 'Three vehicles. Thousands of possible futures. A clearer view of risk.',

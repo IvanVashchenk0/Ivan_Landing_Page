@@ -5,6 +5,8 @@ export default {
   title: 'THERMAL HOME MODELING',
   category: 'me',
   order: 3,
+  featured: true,
+  featuredOrder: 3,
   previewType: 'component',
   preview: { load: () => import('./Preview') },
   experience: 'thermal-home-modeling',

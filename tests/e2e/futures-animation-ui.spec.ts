@@ -19,8 +19,8 @@ async function seek(page: Page, elapsed: number) {
   await page.clock.fastForward(elapsed)
 }
 
-test('Home and AI explain; project page retains the fresh interactive simulator', async ({ page }) => {
-  for (const route of ['/', '/ai']) {
+test('AI explains; project page retains the fresh interactive simulator', async ({ page }) => {
+  for (const route of ['/ai']) {
     await page.goto(route)
     await page.locator('#monte-carlo').scrollIntoViewIfNeeded()
     await expect(page.locator('.future-film')).toBeVisible()

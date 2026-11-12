@@ -120,7 +120,7 @@ test('direct routes load and unknown routes have a return link', async ({ page }
 test('mobile pages and all homepage sections fit the viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
-  for (const id of ['argus', 'pentimento', 'monte-carlo']) {
+  for (const id of ['pentimento', 'argus', 'thermal-home-modeling']) {
     await page.locator(`#${id}`).scrollIntoViewIfNeeded()
     await expect(page.locator(`#${id} .experience-loading`)).toHaveCount(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
@@ -138,7 +138,7 @@ test('desktop exhibits render without browser errors', async ({ page }) => {
   page.on('pageerror', error => errors.push(error.message))
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('/')
-  for (const id of ['argus', 'pentimento', 'monte-carlo']) {
+  for (const id of ['pentimento', 'argus', 'thermal-home-modeling']) {
     await page.locator(`#${id}`).scrollIntoViewIfNeeded()
     await expect(page.locator(`#${id} .experience-loading`)).toHaveCount(0)
   }

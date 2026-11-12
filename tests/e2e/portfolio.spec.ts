@@ -8,7 +8,7 @@ test('sixteen catalog entries preserve category order, homepage curation, and ho
   expect(projects).toHaveLength(16)
   expect(new Set(projects.map(project => project.id)).size).toBe(16)
   expect(new Set(projects.map(project => project.route)).size).toBe(16)
-  expect(featuredProjects.map(project => project.id)).toEqual(['argus', 'pentimento', 'monte-carlo'])
+  expect(featuredProjects.map(project => project.id)).toEqual(['pentimento', 'argus', 'thermal-home-modeling'])
   for (const [category, ids] of [['ai', ai], ['me', me]] as const) {
     const entries = getProjectsByCategory(category)
     expect(entries.map(project => project.id)).toEqual(ids)
@@ -90,7 +90,7 @@ test('all dedicated routes retain primary experiences or intentional case-study 
 
 test('homepage retains the three featured experiences with minimal project wrappers', async ({ page }) => {
   await page.goto('/')
-  expect(await page.locator('.project-section').evaluateAll(elements => elements.map(element => element.id))).toEqual(['argus', 'pentimento', 'monte-carlo'])
+  expect(await page.locator('.project-section').evaluateAll(elements => elements.map(element => element.id))).toEqual(['pentimento', 'argus', 'thermal-home-modeling'])
   await expect(page.locator('.portfolio-placeholder')).toHaveCount(0)
   await expect(page.locator('.home-project .section-topline')).toHaveCount(0)
   await expect(page.locator('.home-project .project-heading p')).toHaveCount(0)

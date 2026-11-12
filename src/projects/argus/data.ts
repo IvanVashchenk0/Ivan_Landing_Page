@@ -3,7 +3,7 @@ import type { ProjectDefinition } from '../../types/project'
 export default {
     media: [{ kind: 'local', path: 'media/projects/argus/ARGUS%20Banner.png' }],
     id: 'argus', title: 'ARGUS', category: 'ai', featured: true, order: 1,
-    previewType: 'component', preview: { load: () => import('./Preview'), primaryLoad: () => import('./index') }, projectPage: { loadContent: () => import('./ProjectContent') }, featuredOrder: 1,
+    previewType: 'component', preview: { load: () => import('./Preview'), primaryLoad: () => import('./index') }, projectPage: { loadContent: () => import('./ProjectContent') }, featuredOrder: 2,
     experience: 'argus', eyebrow: 'Artificial intelligence / Agent systems',
     description: 'Independent authorization for agentic commerce.',
     interaction: 'Follow the decision', status: 'Architecture animation', theme: 'light',
