@@ -7,7 +7,7 @@ import { ROOT, SOURCE } from './manifest.mjs'
 // Never log configuration or subprocess stderr: either may include credentials.
 export async function uploadEnvironment(env = process.env, file = path.join(ROOT, '.env.media.local')) {
   const local = parseEnv(await readFile(file, 'utf8').catch(error => { if (error.code === 'ENOENT') return ''; throw error }))
-  const allowed = /^(R2_(BUCKET|ENDPOINT|REGION|AWS_PROFILE|PUBLIC_BASE_URL)|MEDIA_(BUCKET|ENDPOINT|REGION|PROFILE)|AWS_[A-Z0-9_]+)$/
+  const allowed = /^(INNOVATION_R2_BUCKET|R2_(BUCKET|ENDPOINT|REGION|AWS_PROFILE|PUBLIC_BASE_URL)|MEDIA_(BUCKET|ENDPOINT|REGION|PROFILE)|AWS_[A-Z0-9_]+)$/
   if (Object.keys(local).some(key => !allowed.test(key))) throw new Error('Unsupported upload setting in .env.media.local. Use R2_* non-secret settings or the optional AWS_* fallback; never VITE_ credentials.')
   return { ...local, ...env }
 }

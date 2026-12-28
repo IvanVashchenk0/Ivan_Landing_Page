@@ -58,3 +58,9 @@ test-results-media/
 ._*
 .TemporaryItems/
 .Trashes/
+
+# Private presentation source and local-only test content
+/src/innovation/
+/scripts/innovation/presentation.spec.ts
+/docs/innovation-preview.md
+.vercel/

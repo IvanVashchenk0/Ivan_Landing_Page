@@ -1,3 +1,4 @@
+import { chronicle } from './chronicle'
 import { localMedia, type RemoteMediaId } from '../media/config'
 import profileText from './leadership-profile.txt?raw'
 
@@ -87,12 +88,7 @@ export const articles: IvanRecord[] = [
     href: 'https://www.principiacollege.edu/article/students-take-first-place-at-washu-hackathon',
     image: 'pentimento-article.webp', imageAlt: 'The Pentimento team with their first-place certificate at Washington University.',
   },
-  {
-    id: 'acmc-chronicle', order: 6, stripOrder: 6, layout: 'spread', imageWidth: 600, imageHeight: 776, kind: 'document', title: 'The ACMC Chronicle',
-    accessibleName: 'Open The ACMC Chronicle', year: 2026,
-    image: 'acmc-chronicle-preview.webp', imageAlt: 'The ACMC Chronicle, Spring 2026, Annual Edition No. 1.',
-    companionImage: 'acmc-leadership-preview.webp', companionAlt: 'ACMC Leadership: Ivan Vashchenko, Founder & President.', pdf: 'editorial.acmc-chronicle', pageCount: 12, initialPage: 1,
-  },
+  chronicle,
 ]
 
 export const ivanMedia = (path: string) => localMedia(`media/editorial/${path}`)

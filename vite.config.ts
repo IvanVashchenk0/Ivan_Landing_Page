@@ -14,5 +14,10 @@ export default defineConfig(({ mode, command }) => {
   return {
     plugins: [react(), ...(env.VITE_USE_LOCAL_MEDIA === 'true' || !env.VITE_MEDIA_BASE_URL ? [localMediaServer(base)] : [])],
     base,
+    server: {
+      fs: {
+        deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.cache/**', '**/src/innovation/**'],
+      },
+    },
   }
 })

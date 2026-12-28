@@ -1,0 +1,12 @@
+.cache/
+.aws/
+.env*
+.agents/
+.codex/
+media-source/
+src/innovation/
+scripts/innovation/presentation.spec.ts
+docs/innovation-preview.md
+*.local
+test-results*/
+playwright-report/

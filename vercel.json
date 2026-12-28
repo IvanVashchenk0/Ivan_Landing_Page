@@ -1,5 +1,9 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!assets/|media/|__media/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/private/innovation", "destination": "/api/innovation" },
+    { "source": "/private/innovation/:resource*", "destination": "/api/innovation?resource=:resource*" },
+    { "source": "/((?!api/|private/|assets/|media/|__media/).*)", "destination": "/index.html" }
+  ]
 }
