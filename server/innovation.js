@@ -80,9 +80,12 @@ async function route(request, env, signedFetch, now) {
   const url = new URL(request.url)
   if (env.VERCEL_ENV !== 'production' || url.protocol !== 'https:' || url.origin !== env.INNOVATION_ORIGIN) return response(404)
   const key = env.INNOVATION_ACCESS_KEY
+  const sessionSecret = env.INNOVATION_SESSION_SECRET
   const bucket = env.INNOVATION_R2_BUCKET
   const release = env.INNOVATION_RELEASE
-  if (!key || !/^[a-zA-Z0-9_-]{43,128}$/.test(key) || !releasePattern.test(release) ||
+  if (!key || !/^[a-zA-Z0-9_-]{32,128}$/.test(key) ||
+      !sessionSecret || !/^[a-zA-Z0-9_-]{43,128}$/.test(sessionSecret) || sessionSecret === key ||
+      !releasePattern.test(release) ||
       !/^[a-z0-9-]{3,63}$/.test(bucket ?? '') || !env.INNOVATION_R2_ACCESS_KEY_ID ||
       !env.INNOVATION_R2_SECRET_ACCESS_KEY || !/^https:\/\/[a-f0-9]{32}\.r2\.cloudflarestorage\.com$/.test(env.R2_ENDPOINT)) {
     return response(503)
@@ -94,7 +97,9 @@ async function route(request, env, signedFetch, now) {
   const path = url.pathname === '/api/innovation' ? url.searchParams.get('resource') || ''
     : url.pathname === prefix ? '' : url.pathname.slice(prefix.length + 1)
   const token = /(?:^|;\s*)__Host-innovation=([\w-]{43})(?:;|$)/.exec(request.headers.get('cookie') ?? '')?.[1]
-  const sessionKey = value => 'state/sessions/' + createHmac('sha256', key).update(value).digest('hex')
+  // Bind sessions to both credentials so rotating either invalidates existing cookies.
+  const sessionKey = value => 'state/sessions/' + createHmac('sha256', sessionSecret)
+    .update(hash(key)).update(value).digest('hex')
   const revoke = async () => {
     if (!token) return
     const deleted = await store(sessionKey(token), { method: 'DELETE' })

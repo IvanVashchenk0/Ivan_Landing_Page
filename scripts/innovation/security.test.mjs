@@ -15,6 +15,7 @@ function harness() {
     VERCEL_ENV: 'production',
     INNOVATION_ORIGIN: origin,
     INNOVATION_ACCESS_KEY: randomBytes(32).toString('base64url'),
+    INNOVATION_SESSION_SECRET: randomBytes(32).toString('base64url'),
     INNOVATION_RELEASE: createHash('sha256').update(manifest).digest('hex'),
     R2_ENDPOINT: 'https://' + 'a'.repeat(32) + '.r2.cloudflarestorage.com',
     INNOVATION_R2_BUCKET: 'fixture',
@@ -69,6 +70,21 @@ test('fail closed for anonymous, alternate origin, preview and missing configura
   assert.equal((await send(prefix)).status, 404)
   env.VERCEL_ENV = 'production'
   delete env.INNOVATION_ACCESS_KEY
+  assert.equal((await send(prefix)).status, 503)
+})
+
+test('32-character passwords require an independent session secret', async () => {
+  const { env, send, login } = harness()
+  env.INNOVATION_ACCESS_KEY = randomBytes(24).toString('base64url')
+  const cookie = await login()
+  assert.equal((await send(prefix, { cookie })).status, 200)
+  env.INNOVATION_SESSION_SECRET = randomBytes(32).toString('base64url')
+  assert.equal((await send(prefix, { cookie })).status, 401)
+  env.INNOVATION_ACCESS_KEY = env.INNOVATION_ACCESS_KEY.slice(1)
+  assert.equal((await send(prefix)).status, 503)
+  env.INNOVATION_ACCESS_KEY = env.INNOVATION_SESSION_SECRET
+  assert.equal((await send(prefix)).status, 503)
+  delete env.INNOVATION_SESSION_SECRET
   assert.equal((await send(prefix)).status, 503)
 })
 
