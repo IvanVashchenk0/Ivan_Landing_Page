@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test'
 
-test('project seventeen participates through registry data and generic preview/detail/navigation', async ({ page }) => {
+test('an additional project participates through registry data and generic preview/detail/navigation', async ({ page }) => {
   await page.goto('/contact')
   const result = await page.evaluate(async () => (await import('/tests/fixtures/growth.tsx')).inspectGrowth())
-  expect(result.count).toBe(17)
+  expect(result.count).toBe(14)
   expect(result.order.at(-1)).toBe('test-seventeen')
   expect(result.previous).toBe('peggame-solver')
   expect(result.featured[0]).toBe('test-seventeen')

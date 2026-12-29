@@ -1,18 +1,18 @@
 import { expect, test } from '@playwright/test'
 import { featuredProjects, getProjectsByCategory, getProjectNeighbors, projects } from '../../src/data/projects/index'
 
-const ai = ['argus', 'pentimento', 'geoarbiter', 'image-recognition', 'voice-cloning', 'monte-carlo', 'ecotrail', 'peggame-solver']
-const me = ['autonomous-sorting', 'ahu-digitalization', 'thermal-home-modeling', 'quickscope', 'solar-car-linkage', 'digitally-manufactured-reactor', 'computational-chemistry', 'aerodynamics']
+const ai = ['argus', 'pentimento', 'geoarbiter', 'voice-cloning', 'monte-carlo', 'ecotrail', 'peggame-solver']
+const me = ['autonomous-sorting', 'thermal-home-modeling', 'solar-car-linkage', 'digitally-manufactured-reactor', 'computational-chemistry', 'aerodynamics']
 
-test('sixteen catalog entries preserve category order, homepage curation, and honest placeholders', () => {
-  expect(projects).toHaveLength(16)
-  expect(new Set(projects.map(project => project.id)).size).toBe(16)
-  expect(new Set(projects.map(project => project.route)).size).toBe(16)
+test('public catalog entries preserve category order, homepage curation, and honest placeholders', () => {
+  expect(projects).toHaveLength(13)
+  expect(new Set(projects.map(project => project.id)).size).toBe(13)
+  expect(new Set(projects.map(project => project.route)).size).toBe(13)
   expect(featuredProjects.map(project => project.id)).toEqual(['pentimento', 'argus', 'thermal-home-modeling'])
   for (const [category, ids] of [['ai', ai], ['me', me]] as const) {
     const entries = getProjectsByCategory(category)
     expect(entries.map(project => project.id)).toEqual(ids)
-    expect(entries.map(project => project.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
+    expect(entries.map(project => project.order)).toEqual(category === 'ai' ? [1, 2, 3, 5, 6, 7, 8] : [1, 3, 5, 6, 7, 8])
     for (let i = 0; i < entries.length; i++) {
       const entry = entries[i]
       expect(entry.route).toBe(`/projects/${ids[i]}`)
@@ -32,6 +32,7 @@ test('sixteen catalog entries preserve category order, homepage curation, and ho
 test('category exhibits include a numbered section and explicit Explore Project link for every project', async ({ page }) => {
   for (const [category, ids] of [['ai', ai], ['me', me]] as const) {
     await page.goto(`/${category}`)
+    await expect(page.locator('.page-intro-bottom')).toContainText(String(ids.length).padStart(2, '0') + ' EXPLORATIONS')
     const sections = page.locator('.project-section')
     expect(await sections.evaluateAll(elements => elements.map(element => element.id))).toEqual(ids)
     for (let i = 0; i < ids.length; i++) {
@@ -40,7 +41,7 @@ test('category exhibits include a numbered section and explicit Explore Project 
       await expect(section.locator('.section-topline')).toContainText(`/ ${category.toUpperCase()}`)
       await expect(section.getByRole('link', { name: 'EXPLORE PROJECT', exact: true })).toHaveAttribute('href', `/projects/${ids[i]}`)
       await expect(section.locator('h2 a')).toHaveAttribute('href', `/projects/${ids[i]}`)
-      if (!['argus', 'pentimento', 'image-recognition', 'monte-carlo', 'autonomous-sorting', 'ahu-digitalization', 'thermal-home-modeling', 'quickscope'].includes(ids[i])) {
+      if (!['argus', 'pentimento', 'monte-carlo', 'autonomous-sorting', 'thermal-home-modeling'].includes(ids[i])) {
         await expect(section.getByText('PREVIEW IN DEVELOPMENT', { exact: true })).toBeVisible()
         expect((await section.locator('.portfolio-placeholder').boundingBox())!.height).toBeGreaterThanOrEqual(410)
         await section.locator('.portfolio-placeholder').click()
@@ -84,8 +85,16 @@ test('all dedicated routes retain primary experiences or intentional case-study 
   await page.locator('a[rel="next"]').click()
   await expect(page).toHaveURL(/\/projects\/geoarbiter$/)
   await page.locator('a[rel="next"]').click()
-  await expect(page).toHaveURL(/\/projects\/image-recognition$/)
+  await expect(page).toHaveURL(/\/projects\/voice-cloning$/)
   expect(errors).toEqual([])
+})
+
+test('temporarily hidden public projects show the existing not-found page on direct visits', async ({ page }) => {
+  for (const id of ['ahu-digitalization', 'quickscope', 'image-recognition']) {
+    await page.goto('/projects/' + id)
+    await expect(page.getByRole('heading', { name: 'Uncharted.' })).toBeVisible()
+    await expect(page.locator('.project-detail, main video')).toHaveCount(0)
+  }
 })
 
 test('homepage retains the three featured experiences with minimal project wrappers', async ({ page }) => {

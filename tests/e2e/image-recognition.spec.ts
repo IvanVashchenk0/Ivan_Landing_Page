@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test'
+import { projects } from '../../src/data/projects/index'
+
+test.skip(() => !projects.some(project => project.id === 'image-recognition'), 'Requires the public project listing and detail route.')
 
 test('AI exhibit uses the complete pipeline preview and keeps navigation explicit', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })

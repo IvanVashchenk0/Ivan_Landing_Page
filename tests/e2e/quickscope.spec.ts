@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test'
+import { projects } from '../../src/data/projects/index'
+
+test.skip(() => !projects.some(project => project.id === 'quickscope'), 'Requires the public project listing and detail route.')
 
 const label = 'QuickScope complete demonstration video'
 

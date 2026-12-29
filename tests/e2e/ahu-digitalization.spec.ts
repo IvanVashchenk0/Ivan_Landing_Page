@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test'
+import { projects } from '../../src/data/projects/index'
+
+test.skip(() => !projects.some(project => project.id === 'ahu-digitalization'), 'Requires the public project listing and detail route.')
 
 test('ME shows the AHU pipeline preview and preserves project navigation', async ({ page }) => {
   await page.goto('/me')
